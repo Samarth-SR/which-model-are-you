@@ -1,6 +1,7 @@
 import { h } from './dom.js';
 import { icon } from './icons.js';
 import { boardTable } from './board.js';
+import { ladderList } from './result.js';
 import { sanitizeName } from '../storage.js';
 
 export function renderLanding({ name, board, models, notice, onStart, onBoard }) {
@@ -48,5 +49,7 @@ export function renderLanding({ name, board, models, notice, onStart, onBoard })
       preview.length
         ? boardTable({ rows: preview, you: null, models, compact: true, caption: 'Top 5 runs' })
         : h('p', { class: 'empty' }, 'No runs yet. Be run #0001.'),
-      h('p', { class: 'source muted' }, `Ladder ranked from Artificial Analysis and LMArena data, as of ${models[0].asOf}.`)));
+      h('div', { class: 'board-title ladder-preview-title' }, h('h2', { class: 'label' }, `The ladder · ${models.length} models`)),
+      h('div', { class: 'ladder-preview' }, ladderList(models, null)),
+      h('p', { class: 'source muted' }, `Ranked from Artificial Analysis and LMArena data, as of ${models[0].asOf}.`)));
 }

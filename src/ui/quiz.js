@@ -1,4 +1,4 @@
-import { h, s, pad } from './dom.js';
+import { h, s, pad, codeText } from './dom.js';
 import { icon } from './icons.js';
 import { CATEGORY_LABEL, CATEGORY_NAME, DIFF_SHORT, LIFELINES, runLabelParts } from './labels.js';
 import { planCategories, pickQuestion, pickSwap, stepDifficulty, shuffle, RUN_LENGTH } from '../draw.js';
@@ -20,6 +20,8 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
   let idx = 0;
   let cur = null; // { q, options, t0, frozenAt, lockedUntil, spent, lostFocus, answered, warned }
   let raf = 0;
+  let holdTimer = 0;
+  let dead = false;
 
   // --- static structure ---
   const ringFg = s('circle', { cx: 18, cy: 18, r: RING_R, class: 'ring-fg', 'stroke-dasharray': RING_C });
@@ -36,7 +38,8 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
   const heading = h('h1', { class: 'question', id: 'question', tabindex: '-1' }, qContext, qText);
   const options = h('div', { class: 'options', role: 'group', 'aria-labelledby': 'question' });
   const hint = h('p', { class: 'hint', hidden: true });
-  const log = h('ol', { class: 'log-list', role: 'list' });
+  const pending = h('li', { class: 'log-line pending', 'aria-hidden': 'true' });
+  const log = h('ol', { class: 'log-list', role: 'list' }, pending);
   const lifelineBtns = Object.fromEntries(LIFELINES.map((l) => [l.id, h('button', {
     type: 'button', class: 'lifeline', 'aria-describedby': `ll-${l.id}`, onclick: () => useLifeline(l.id),
   }, h('span', { class: 'll-name' }, l.short ? [h('span', { class: 'll-long' }, l.label), h('span', { class: 'll-short' }, l.short)] : l.label), h('span', { class: 'll-cost' }, l.cost))]));
@@ -67,19 +70,20 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
     const mult = BASE[q.difficulty] / 100;
     tag.textContent = `[${CATEGORY_LABEL[q.category]} · ${q.difficulty.toUpperCase()} ×${mult}]`;
     qContext.textContent = `Question ${idx + 1} of ${RUN_LENGTH}, ${CATEGORY_NAME[q.category]}, ${q.difficulty}: `;
-    qText.textContent = q.question;
+    qText.replaceChildren(...codeText(q.question));
     hudQ.textContent = `Q ${pad(idx + 1)}/${RUN_LENGTH}`;
     hint.hidden = true;
     hint.replaceChildren();
     options.replaceChildren(...cur.options.map((text, i) => h('button', {
       type: 'button', class: 'option', style: `--i:${i}`, 'aria-disabled': 'true', 'data-text': text,
       onclick: (e) => { if (!e.currentTarget.classList.contains('out')) answer(text); },
-    }, h('span', { class: 'key', 'aria-hidden': 'true' }, KEYS[i]), h('span', { class: 'opt-text' }, text), h('span', { class: 'opt-state' }))));
+    }, h('span', { class: 'key', 'aria-hidden': 'true' }, KEYS[i]), h('span', { class: 'opt-text' }, codeText(text)), h('span', { class: 'opt-state' }))));
     setTimeout(() => { if (cur?.q === q) options.querySelectorAll('.option:not(.out)').forEach((b) => b.removeAttribute('aria-disabled')); }, LOCK_MS);
     timer.classList.remove('frozen', 'warn', 'timeout');
     clockState.textContent = '';
     if (cur.frozenAt != null) { timer.classList.add('frozen'); clockState.textContent = 'FROZEN'; }
     pips.children[idx].className = 'now';
+    pending.replaceChildren(h('span', null, `Q${pad(idx + 1)}`), h('span', null, 'RUN'), h('span', null, DIFF_SHORT[q.difficulty]), h('span', { class: 'dots' }, '···'), h('span'));
     syncLifelines();
     heading.focus({ preventScroll: false });
     cancelAnimationFrame(raf);
@@ -116,6 +120,7 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
     const { q } = cur;
     const elapsed = Math.min(elapsedNow(), QUESTION_SECONDS);
     const outcome = choice === null ? 'timeout' : choice === q.correct ? 'correct' : 'wrong';
+    const ok = outcome === 'correct';
     const points = scoreQuestion({
       difficulty: q.difficulty, outcome, elapsed, timeLeft: QUESTION_SECONDS - elapsed,
       words: q.question.split(/\s+/).length, lostFocus: cur.lostFocus, lifelines: cur.spent,
@@ -136,19 +141,20 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
     }
     if (outcome === 'timeout') { timer.classList.add('timeout'); clockState.textContent = 'TIMEOUT'; }
     const word = { correct: 'PASS', wrong: 'FAIL', timeout: 'TIME' }[outcome];
-    pips.children[idx].className = outcome === 'correct' ? 'pass' : 'fail';
-    log.append(h('li', { class: `log-line ${outcome === 'correct' ? 'pass' : 'fail'}` },
+    pips.children[idx].className = ok ? 'pass' : 'fail';
+    pending.before(h('li', { class: `log-line ${ok ? 'pass' : 'fail'}` },
       h('span', null, `Q${pad(idx + 1)}`), h('span', { class: 'log-word' }, word), h('span', null, DIFF_SHORT[q.difficulty]),
       h('span', null, `${elapsed.toFixed(1)}s`), h('span', { class: 'log-pts' }, `${points > 0 ? '+' : ''}${points}`)));
-    (outcome === 'correct' ? sound.pass : sound.fail)();
-    announce(outcome === 'correct' ? `Pass. ${points > 0 ? '+' : ''}${points} points.`
+    (ok ? sound.pass : sound.fail)();
+    announce(ok ? `Pass. ${points > 0 ? '+' : ''}${points} points.`
       : `${outcome === 'timeout' ? 'Time is up' : 'Fail'}. The answer was ${q.correct}.`);
 
-    difficulty = stepDifficulty(difficulty, outcome === 'correct');
-    setTimeout(next, outcome === 'correct' ? HOLD_MS : MISS_HOLD_MS);
+    difficulty = stepDifficulty(difficulty, ok);
+    holdTimer = setTimeout(next, ok ? HOLD_MS : MISS_HOLD_MS);
   }
 
   function next() {
+    if (dead) return;
     idx++;
     if (idx >= RUN_LENGTH) return finish();
     show(pickQuestion(bank, { category: plan[idx], difficulty, used }));
@@ -172,9 +178,9 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
     left.delete(id);
     sound.select();
     if (sw) {
-      cur.swapped = true;
       announce('Question swapped.');
-      return show(sw, [...cur.spent, 'swap']);
+      // Only costs that still apply follow the swap: the new question shows no removed options or hint.
+      return show(sw, [...cur.spent.filter((l) => l === 'freeze'), 'swap']);
     }
     cur.spent.push(id);
     if (id === 'fifty') {
@@ -190,6 +196,7 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
     if (id === 'hint') {
       hint.replaceChildren(h('span', { class: 'label' }, 'Ask the AI'), h('span', null, cur.q.hint));
       hint.hidden = false;
+      hint.scrollIntoView({ block: 'nearest' });
       announce(`Hint: ${cur.q.hint}`);
     }
     if (id === 'freeze') {
@@ -203,13 +210,15 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
   }
 
   function finish() {
-    document.removeEventListener('visibilitychange', onVis);
-    window.removeEventListener('blur', markLost);
+    pending.remove();
+    destroy();
     onFinish(results);
   }
 
   function destroy() {
+    dead = true;
     cancelAnimationFrame(raf);
+    clearTimeout(holdTimer);
     cur = null;
     document.removeEventListener('visibilitychange', onVis);
     window.removeEventListener('blur', markLost);

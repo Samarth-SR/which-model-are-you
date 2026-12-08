@@ -14,6 +14,7 @@ describe('storage', () => {
     expect(sanitizeName('x'.repeat(40))).toHaveLength(20);
     expect(sanitizeName('   ')).toBe('');
     expect(sanitizeName(null)).toBe('');
+    expect(sanitizeName('ad‮a')).toBe('ada');
   });
   it('fresh storage: empty, muted by default', () => {
     const s = load(mem());
@@ -26,8 +27,8 @@ describe('storage', () => {
     }
   });
   it('drops invalid entries but keeps valid ones', () => {
-    const good = { id: 'a', name: 'ok', score: 10, modelId: 'm', correct: 3, date: '2026-01-01' };
-    const st = mem({ [KEY]: JSON.stringify({ v: 1, muted: false, entries: [good, { name: '<b>', score: 'NaN' }] }) });
+    const good = { id: 'a', name: 'ok', score: 10, modelId: 'm', correct: 3, date: '2026-01-01T10:00:00.000Z' };
+    const st = mem({ [KEY]: JSON.stringify({ v: 1, muted: false, entries: [good, { name: '<b>', score: 'NaN' }, { ...good, id: 'b', date: 'garbage' }, { ...good, id: 'c', name: ' x ' }, { ...good, id: 'd', score: 1e308 }] }) });
     const s = load(st);
     expect(s.entries).toEqual([good]);
     expect(s.muted).toBe(false);

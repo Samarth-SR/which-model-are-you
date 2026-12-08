@@ -6,7 +6,7 @@ let memory = null; // used when localStorage is unavailable (private mode, block
 
 export function sanitizeName(raw) {
   return String(raw ?? '')
-    .replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '')
+    .replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '') // control, zero-width, bidi overrides
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 20)
@@ -16,11 +16,11 @@ export function sanitizeName(raw) {
 const validEntry = (e) =>
   e && typeof e === 'object' &&
   typeof e.id === 'string' &&
-  typeof e.name === 'string' && e.name.length > 0 && e.name.length <= 20 &&
-  Number.isFinite(e.score) && e.score >= 0 &&
+  typeof e.name === 'string' && e.name.length > 0 && e.name === sanitizeName(e.name) &&
+  Number.isFinite(e.score) && e.score >= 0 && e.score <= 1e5 &&
   typeof e.modelId === 'string' &&
   Number.isInteger(e.correct) && e.correct >= 0 && e.correct <= 10 &&
-  typeof e.date === 'string';
+  typeof e.date === 'string' && /^\d{4}-\d\d-\d\dT/.test(e.date) && !Number.isNaN(Date.parse(e.date));
 
 export function load(storage = globalThis.localStorage) {
   if (memory) return { ...memory, status: 'unavailable' }; // a write failed earlier (quota or blocked)
@@ -28,7 +28,7 @@ export function load(storage = globalThis.localStorage) {
   try {
     raw = storage.getItem(KEY);
   } catch {
-    return { ...(memory ?? fresh()), status: 'unavailable' };
+    return { ...fresh(), status: 'unavailable' };
   }
   if (raw == null) return { ...fresh(), status: 'ok' };
   try {
@@ -83,7 +83,7 @@ export function saveRun(storage, { name, score, modelId, correct }) {
   }
   const saved = write(storage, { ...state, runs, lastId: entry.id, entries });
   const rank = [...entries].sort(byScore).findIndex((e) => e.id === entry.id) + 1;
-  return { entry, rank, runNumber: runs, saved };
+  return { entry, rank, saved };
 }
 
 export function setMuted(storage, muted) {

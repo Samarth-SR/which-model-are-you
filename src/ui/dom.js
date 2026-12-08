@@ -20,5 +20,8 @@ export function s(tag, attrs = {}, ...kids) {
   return el;
 }
 
+/** Text with `backtick` spans rendered as <code>, still text-only. */
+export const codeText = (text) => text.split('`').map((part, i) => (i % 2 ? h('code', null, part) : part));
+
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const pad = (n, w = 2) => String(n).padStart(w, '0');

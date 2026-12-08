@@ -2,6 +2,16 @@ import { h, pad, reducedMotion } from './dom.js';
 import { icon } from './icons.js';
 import { runLabel, DIFF_SHORT } from './labels.js';
 
+/** The ranked model list, best first; youId marks the player's row. */
+export function ladderList(models, youId) {
+  return h('ol', { class: 'ladder-list', role: 'list', tabindex: '0', 'aria-label': `Model ladder, ${models.length} models, best first` },
+    models.map((m) => h('li', { class: m.id === youId ? 'you' : null, 'aria-current': m.id === youId ? 'true' : null },
+      h('span', { class: 'num' }, pad(m.rank)),
+      h('span', { class: 'l-name' }, m.name),
+      h('span', { class: 'l-maker' }, m.maker),
+      m.id === youId ? h('span', { class: 'you-tag' }, 'You') : null)));
+}
+
 const SIZE = { tiny: 'Tiny', small: 'Small', mid: 'Mid-size', large: 'Large', frontier: 'Frontier' };
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
@@ -13,19 +23,15 @@ export function renderResult({ model, models, score, results, runNumber, playerN
 
   const nameEl = h('span', { class: 'model-name', 'aria-hidden': 'true', style: `--len:${longestWord}` }, model.name);
   const spec = (k, v) => h('div', { class: 'spec-row' }, h('dt', null, k), h('dd', null, v));
-  const ladder = h('ol', { class: 'ladder-list', role: 'list', tabindex: '0', 'aria-label': `Model ladder, ${models.length} models, best first` },
-    models.map((m) => h('li', { class: m.id === model.id ? 'you' : null, 'aria-current': m.id === model.id ? 'true' : null },
-      h('span', { class: 'num' }, pad(m.rank)),
-      h('span', { class: 'l-name' }, m.name),
-      h('span', { class: 'l-maker' }, m.maker),
-      m.id === model.id ? h('span', { class: 'you-tag' }, 'You') : null)));
+  const ladder = ladderList(models, model.id);
 
   const el = h('section', { class: 'screen result', 'aria-labelledby': 'result-h' },
     h('div', { class: 'hud' }, h('p', { class: 'hud-line' }, runLabel(runNumber), h('span', { class: 'sep', 'aria-hidden': 'true' }, '·'), 'Complete', h('span', { class: 'sep', 'aria-hidden': 'true' }, '·'), h('span', { class: 'hud-name' }, playerName))),
     h('div', { class: 'result-grid' },
-      h('article', { class: 'card' },
+      h('div', { class: 'result-head' },
         h('h1', { id: 'result-h', tabindex: '-1' },
-          h('span', { class: 'you-are' }, 'You are '), nameEl, h('span', { class: 'visually-hidden' }, model.name)),
+          h('span', { class: 'you-are' }, 'You are '), nameEl, h('span', { class: 'visually-hidden' }, model.name))),
+      h('article', { class: 'card', 'aria-label': `${model.name} spec sheet` },
         h('dl', { class: 'spec reveal', style: '--d:0' },
           spec('Maker', model.maker),
           spec('Weights', model.openWeights ? 'Open' : 'Closed'),
@@ -58,7 +64,10 @@ export function renderResult({ model, models, score, results, runNumber, playerN
   // Reveal: the ladder scrolls from the bottom and settles on the player's row, then the name decodes.
   function reveal() {
     const row = ladder.querySelector('li.you');
-    const target = row.offsetTop - ladder.clientHeight / 2 + row.offsetHeight / 2;
+    // Centre the YOU row, snapped to a row boundary so no row is sliced at the top edge.
+    const rows = [...ladder.children];
+    const above = Math.floor((ladder.clientHeight / row.offsetHeight - 1) / 2);
+    const target = rows[Math.max(0, rows.indexOf(row) - above)].offsetTop;
     let stopped = false;
     const settle = () => {
       if (stopped) return;

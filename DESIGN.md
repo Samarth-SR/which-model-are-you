@@ -29,10 +29,10 @@ All tokens live in `src/styles/tokens.css`. No component uses a raw hex value.
 | `--bg-raised` | `#141415` | option rows, inputs, spec card | — |
 | `--bg-hover` | `#1C1C1E` | row hover | — |
 | `--line` | `#2A2A2C` | 1px rules | decorative |
-| `--line-strong` | `#55555A` | input borders, ring track | ≥ 3:1 (UI) |
+| `--line-strong` | `#707075` | input borders, key boxes, ring track | ~4:1 (UI ≥ 3:1) |
 | `--fg` | `#EDEDE6` | body, headings | ~17:1 |
 | `--fg-muted` | `#9A9A92` | labels, meta | ~7:1 |
-| `--fg-faint` | `#6E6E68` | disabled, placeholder (never core info) | ~3.9:1 |
+| `--fg-faint` | `#8A8A84` | disabled, removed options, separators | ~5.7:1 |
 | `--accent` | `#C6FF3D` | the one accent: primary button, timer, "you" row, focus | ~17:1 |
 | `--on-accent` | `#0B0B0C` | text on accent fill | ~17:1 |
 | `--pass` | `#3EE08F` | correct state only (✓ icon + "PASS") | ~11:1 |
@@ -55,7 +55,8 @@ Rule: **one accent per region.** Acid green means "you / now / act". `--pass` is
 | `--fs-xl` | clamp(2.75rem, 1.5rem + 5.5vw, 5.5rem) | display 800 | landing title |
 | `--fs-hero` | clamp(3rem, 1rem + 9vw, 8.5rem) | display 800, wdth 75 | model name |
 
-Line height 1.05 for display, 1.5 for body and mono. Mono labels: uppercase, `0.08em` tracking. Display: `-0.02em`.
+Line height 1.05 for display, 1.5 for body and mono. Mono labels: uppercase, `0.08em` tracking. Display: `-0.02em`; condensed display (title 85%, model name 75%) uses `-0.015em` so glyphs never touch.
+Mono is for data only (HUD, log, tables, labels, keys). Prose, such as the landing lede, the hint and options, is set in the display face. Inline `` `code` `` in questions renders as mono `<code>`.
 
 ### Space, size, shape
 - Spacing (4px base): `--s-1` 4 · `--s-2` 8 · `--s-3` 12 · `--s-4` 16 · `--s-5` 24 · `--s-6` 32 · `--s-7` 48 · `--s-8` 64 · `--s-9` 96.
@@ -129,6 +130,7 @@ desktop ≥ 1024px: the RUN LOG is a right rail
    Q02  FAIL  med   6.0s   −67
    Q03  PASS  med   4.4s  +356
 ```
+Option rows have a boxed letter key, not a coloured side bar (a craft-floor ban). State changes the key fill, the full border and a full-row tint.
 Option states: idle · hover (`--bg-hover`, key turns accent) · focus-visible · locked (first 400ms, `aria-disabled`) · eliminated by 50:50 (struck, faint, disabled) · chosen-correct (✓ PASS) · chosen-wrong (✕ FAIL, and the correct row is revealed with ✓) · timeout (HUD shows TIMEOUT, correct row revealed).
 Lifeline: label + cost → after use `USED`, disabled, struck. Freeze active: ring turns `--fg-muted` with `FROZEN`.
 
@@ -151,7 +153,7 @@ Lifeline: label + cost → after use `USED`, disabled, struck. Freeze active: ri
 │ [ RUN AGAIN ]  [ LEADERBOARD → ]     │                                │
 └──────────────────────────────────────────────────────────────────────┘
 ```
-Mobile: card first, then the ladder collapsed to ±4 rows around yours with "show all 32".
+Mobile: heading, then the ladder (a 15rem scroll box centred on your row, so the reveal happens on screen), then the spec card and the run log. "You are" is part of the h1, not a kicker.
 (Model names above are placeholders; the real roster comes from `models.json`.)
 
 ### 3.4 Leaderboard
@@ -167,12 +169,21 @@ Mono table: `# · NAME · SCORE · CORRECT · MODEL · DATE`, top 20. The curren
 | Success | Result | Spec card + "Saved to leaderboard as #n" |
 | Permission | localStorage blocked | Game still plays; notice "Leaderboard can't be saved in this browser." |
 
+### 3.5 Built additions
+- The landing's right column shows the top-5 table and a muted, scrollable preview of the full ladder under it.
+- The run log keeps a dashed "pending" line for the current question (`Q04 RUN hard ···`).
+- On desktop the quiz column fills the space next to the 19rem log rail.
+
 ## 5. Accessibility
 - WCAG 2.2 AA: all text pairs ≥ 4.5:1; `--fg-faint` never carries required info.
 - Real `<button>`s for options, lifelines and toggles. Options sit in `role="group"` labelled by the question.
 - One `aria-live="polite"` region: "Question 4 of 10, AI/ML, hard." The timer is announced only at 10s, 5s and timeout. Results: "Pass." / "Fail. Correct answer: …".
 - On each new question, focus moves to the question heading (`tabindex="-1"`).
-- Sound toggle uses `aria-pressed`.
+- Sound toggle uses `aria-pressed`. Lifeline buttons are named by their visible text; the explanation is in `aria-describedby`.
+- Used lifelines are `aria-disabled` (still focusable) so focus never drops to the body.
+- After a miss, the answer state is held 2.6s (0.95s after a pass) so the correct answer can be read and announced.
+- Leaving mid-run asks for confirmation; the run is discarded.
+- Timing: the 20s per-question limit is essential to the game (WCAG 2.2.1 essential exception). Freeze stops the clock once per run.
 
 ## 6. Sound
 Web Audio, generated in code, **muted by default**: select (short sine ~660Hz), pass (two notes up), fail (low square, short), tick (last 5s, 30ms click). The toggle is saved in localStorage under the app key.

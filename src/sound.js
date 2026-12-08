@@ -8,7 +8,7 @@ function tone(freq, dur, { type = 'sine', gain = 0.06, at = 0, slide } = {}) {
   if (muted) return;
   try {
     ctx ??= new AudioContext();
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
     const t = ctx.currentTime + at;
     const osc = ctx.createOscillator();
     const amp = ctx.createGain();
