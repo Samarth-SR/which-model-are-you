@@ -1,0 +1,1472 @@
+[
+  {
+    "id": "ai-e-01",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "In supervised learning, what are labels?",
+    "options": [
+      "The known target outputs the model learns to predict",
+      "The names given to the model layers",
+      "The random seed used during training",
+      "The hardware configuration chosen to run each training job"
+    ],
+    "correct": "The known target outputs the model learns to predict",
+    "hint": "They are the answer key the model is graded against."
+  },
+  {
+    "id": "ai-e-02",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What is overfitting?",
+    "options": [
+      "Training so slowly that loss never drops",
+      "Memorizing training data so well that new data suffers",
+      "Running out of GPU memory during a very long training run",
+      "Predicting one class for every single input"
+    ],
+    "correct": "Memorizing training data so well that new data suffers",
+    "hint": "Great on the homework, poor on the exam."
+  },
+  {
+    "id": "ai-e-03",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What does tokenization do in an LLM pipeline?",
+    "options": [
+      "Encrypts the prompt before it is sent to the server",
+      "Removes all stop words from the input",
+      "Splits text into units that map to integer IDs",
+      "Translates the input into English first"
+    ],
+    "correct": "Splits text into units that map to integer IDs",
+    "hint": "Models do arithmetic, not letters, so text needs converting to numbers."
+  },
+  {
+    "id": "ai-e-04",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "Which metric suits a regression problem?",
+    "options": [
+      "Accuracy",
+      "F1 score",
+      "Area under the ROC curve",
+      "Mean squared error"
+    ],
+    "correct": "Mean squared error",
+    "hint": "You are measuring distance from a number, not counting right classes."
+  },
+  {
+    "id": "ai-e-05",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What does the \"R\" in RAG stand for?",
+    "options": [
+      "Retrieval",
+      "Recurrent",
+      "Reinforcement",
+      "Regression"
+    ],
+    "correct": "Retrieval",
+    "hint": "The model gets to look things up before answering."
+  },
+  {
+    "id": "ai-e-06",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What is an embedding?",
+    "options": [
+      "A compressed copy of the original training file",
+      "A vector of numbers that captures meaning",
+      "A hidden password inside the model",
+      "A label attached to a database row"
+    ],
+    "correct": "A vector of numbers that captures meaning",
+    "hint": "Similar meanings end up as nearby points in space."
+  },
+  {
+    "id": "ai-e-07",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "Raising the sampling temperature of an LLM mostly makes outputs...",
+    "options": [
+      "Shorter and more literal",
+      "Faster to generate",
+      "More random and more varied",
+      "Always factually correct"
+    ],
+    "correct": "More random and more varied",
+    "hint": "Turn up the heat and things get less predictable."
+  },
+  {
+    "id": "ai-e-08",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "k-means is an example of which kind of learning?",
+    "options": [
+      "Supervised classification",
+      "Reinforcement learning",
+      "Semi-supervised regression",
+      "Unsupervised clustering"
+    ],
+    "correct": "Unsupervised clustering",
+    "hint": "Nobody hands it labels; it finds groups itself."
+  },
+  {
+    "id": "ai-e-09",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "Why hold out a separate test set?",
+    "options": [
+      "To estimate performance on unseen data",
+      "To speed up each training epoch",
+      "To increase the number of parameters",
+      "To avoid needing any kind of validation metric"
+    ],
+    "correct": "To estimate performance on unseen data",
+    "hint": "You cannot grade a student with questions they already saw."
+  },
+  {
+    "id": "ai-e-10",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What is an LLM context window?",
+    "options": [
+      "The time window when training runs",
+      "The maximum number of tokens it can consider at once",
+      "The GUI panel that displays the chat history",
+      "The set of languages it supports"
+    ],
+    "correct": "The maximum number of tokens it can consider at once",
+    "hint": "Think of it as the model's short-term memory budget."
+  },
+  {
+    "id": "ai-e-11",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What is a hallucination in a language model?",
+    "options": [
+      "A crash caused by a GPU fault",
+      "Output copied directly from training data",
+      "Fluent, confident output that is false or made up",
+      "A refusal to answer a question"
+    ],
+    "correct": "Fluent, confident output that is false or made up",
+    "hint": "Confident, polished, and entirely invented."
+  },
+  {
+    "id": "ai-e-12",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What does gradient descent do each step?",
+    "options": [
+      "Randomly resets half the parameters",
+      "Adds new layers to the network",
+      "Sorts the training data by estimated difficulty first",
+      "Nudges parameters in the direction that cuts loss"
+    ],
+    "correct": "Nudges parameters in the direction that cuts loss",
+    "hint": "Roll downhill, one small step at a time."
+  },
+  {
+    "id": "ai-e-13",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "Which activation function outputs zero for all negative inputs?",
+    "options": [
+      "ReLU",
+      "Sigmoid",
+      "Tanh",
+      "Softmax"
+    ],
+    "correct": "ReLU",
+    "hint": "A hinge-shaped function: flat on the left, a straight line on the right."
+  },
+  {
+    "id": "ai-e-14",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "Convolutional neural networks are best known for processing what?",
+    "options": [
+      "Spreadsheets of prices only",
+      "Images",
+      "Raw audio only",
+      "Source code only"
+    ],
+    "correct": "Images",
+    "hint": "They slide small filters across a grid of pixels."
+  },
+  {
+    "id": "ai-e-15",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "Flagging emails as spam or not spam is what type of task?",
+    "options": [
+      "Regression",
+      "Clustering",
+      "Classification",
+      "Dimensionality reduction"
+    ],
+    "correct": "Classification",
+    "hint": "The output is a category, not a number on a continuum."
+  },
+  {
+    "id": "ai-e-16",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What is fine-tuning?",
+    "options": [
+      "Tweaking the monitor and GPU fan settings during training",
+      "Compressing a model to fit a phone",
+      "Writing a better prompt for the model",
+      "Further training a pre-trained model on a narrow task"
+    ],
+    "correct": "Further training a pre-trained model on a narrow task",
+    "hint": "Start from something already educated and specialize it."
+  },
+  {
+    "id": "ai-e-17",
+    "category": "ai-ml",
+    "difficulty": "easy",
+    "question": "What is zero-shot prompting?",
+    "options": [
+      "Asking for a task without giving any examples",
+      "Prompting with an empty string",
+      "Running a model after setting every weight to zero",
+      "Asking the same question zero times"
+    ],
+    "correct": "Asking for a task without giving any examples",
+    "hint": "No demonstrations, just the instruction and some hope."
+  },
+  {
+    "id": "ai-m-01",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "A model has very low training error but high validation error. This signals...",
+    "options": [
+      "High bias",
+      "High variance",
+      "Label noise only",
+      "Underfitting"
+    ],
+    "correct": "High variance",
+    "hint": "It learned the training set too specifically."
+  },
+  {
+    "id": "ai-m-02",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "What does an L2 regularization term add to the loss?",
+    "options": [
+      "A penalty on the sum of absolute weights",
+      "A penalty on the count of nonzero weights",
+      "A penalty on the sum of squared weight values",
+      "A bonus for large weight magnitudes"
+    ],
+    "correct": "A penalty on the sum of squared weight values",
+    "hint": "Ridge regression's penalty: big weights get punished disproportionately."
+  },
+  {
+    "id": "ai-m-03",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "Precision is defined as which ratio?",
+    "options": [
+      "True positives / (true positives + false negatives)",
+      "True negatives / (true negatives + false positives)",
+      "(True positives + true negatives) / all samples",
+      "True positives / (true positives + false positives)"
+    ],
+    "correct": "True positives / (true positives + false positives)",
+    "hint": "Of everything you flagged, how much was truly positive?"
+  },
+  {
+    "id": "ai-m-04",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "In self-attention, each output is a weighted sum of which vectors?",
+    "options": [
+      "Value vectors, weighted by query-key similarity",
+      "Query vectors, weighted by value norms",
+      "Key vectors, weighted by token position",
+      "Embedding vectors, weighted by token frequency counts"
+    ],
+    "correct": "Value vectors, weighted by query-key similarity",
+    "hint": "Queries and keys decide the weights; something else is mixed."
+  },
+  {
+    "id": "ai-m-05",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "Why do transformers need positional encodings?",
+    "options": [
+      "Tokens would otherwise be too long",
+      "Self-attention alone has no sense of token order",
+      "Embeddings cannot represent rare words",
+      "Softmax numerically fails without explicit position values"
+    ],
+    "correct": "Self-attention alone has no sense of token order",
+    "hint": "Shuffle the words and plain attention cannot tell."
+  },
+  {
+    "id": "ai-m-06",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "What does LoRA train during fine-tuning?",
+    "options": [
+      "Only the tokenizer vocabulary of the base model",
+      "A second full copy of every model layer",
+      "Small low-rank update matrices with base weights frozen",
+      "Only the final softmax layer and bias of the base model"
+    ],
+    "correct": "Small low-rank update matrices with base weights frozen",
+    "hint": "It freezes the big matrices and learns a tiny add-on instead."
+  },
+  {
+    "id": "ai-m-07",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "In RLHF, the reward model is trained on what?",
+    "options": [
+      "Raw web text scraped at scale",
+      "Gradient norms from earlier checkpoints",
+      "Unit-test pass rates of code that the model generated",
+      "Human preference comparisons between model outputs"
+    ],
+    "correct": "Human preference comparisons between model outputs",
+    "hint": "It is the 'HF' in RLHF: the training signal comes from people."
+  },
+  {
+    "id": "ai-m-08",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "What does dropout do during training?",
+    "options": [
+      "Randomly zeroes a subset of activations on each pass",
+      "Deletes the lowest-accuracy layers permanently",
+      "Stops training when loss rises",
+      "Removes duplicate samples from batches"
+    ],
+    "correct": "Randomly zeroes a subset of activations on each pass",
+    "hint": "A regularizer: units go missing at random so none can be relied on."
+  },
+  {
+    "id": "ai-m-09",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "What is the key difference between Adam and plain SGD?",
+    "options": [
+      "It computes the full Hessian for exact Newton steps",
+      "It adapts per-weight step sizes from gradient moments",
+      "It trains each layer in a separate phase",
+      "It replaces backpropagation with random search"
+    ],
+    "correct": "It adapts per-weight step sizes from gradient moments",
+    "hint": "Think momentum plus RMS-style scaling."
+  },
+  {
+    "id": "ai-m-10",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "What is data drift in production ML?",
+    "options": [
+      "The model weights slowly get corrupted on the disk drive",
+      "Training labels are shuffled by accident",
+      "Live inputs shift away from the training distribution",
+      "The GPU clock speed changes over time"
+    ],
+    "correct": "Live inputs shift away from the training distribution",
+    "hint": "The world moved on and nobody told the model."
+  },
+  {
+    "id": "ai-m-11",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "Cosine similarity between two embeddings measures what?",
+    "options": [
+      "The sum of their coordinates",
+      "The count of shared tokens",
+      "The length of the longer vector",
+      "The angle between the vectors"
+    ],
+    "correct": "The angle between the vectors",
+    "hint": "Direction matters here, magnitude does not."
+  },
+  {
+    "id": "ai-m-12",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "ROC AUC can be interpreted as the probability that...",
+    "options": [
+      "A random positive is ranked above a random negative",
+      "The model is correct on any random sample",
+      "Precision equals recall at some threshold",
+      "A random sample belongs to the positive class"
+    ],
+    "correct": "A random positive is ranked above a random negative",
+    "hint": "It is a ranking statistic, not an accuracy."
+  },
+  {
+    "id": "ai-m-13",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "How does a random forest reduce variance?",
+    "options": [
+      "Grows one very deep tree with pruning",
+      "Averages many trees trained on bootstrap samples",
+      "Boosts residual errors with sequential weak learners",
+      "Projects features onto principal components"
+    ],
+    "correct": "Averages many trees trained on bootstrap samples",
+    "hint": "A committee of slightly different trees beats a lone genius."
+  },
+  {
+    "id": "ai-m-14",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "Why do vanishing gradients hurt deep or long-sequence RNNs?",
+    "options": [
+      "Gradients become exactly negative",
+      "The loss function stops being differentiable everywhere",
+      "Gradients shrink toward zero across many steps",
+      "Weights are forced to the same value"
+    ],
+    "correct": "Gradients shrink toward zero across many steps",
+    "hint": "Multiply many numbers below one and watch the signal fade."
+  },
+  {
+    "id": "ai-m-15",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "Batch normalization normalizes activations using what?",
+    "options": [
+      "The global mean of the whole dataset",
+      "The maximum weight in each layer",
+      "The learning rate of the previous update step",
+      "Mean and variance computed over the mini-batch"
+    ],
+    "correct": "Mean and variance computed over the mini-batch",
+    "hint": "The statistics come from the examples currently being processed."
+  },
+  {
+    "id": "ai-m-16",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "What is chunking in a RAG pipeline?",
+    "options": [
+      "Splitting documents into passages before embedding",
+      "Merging all stored embeddings into one average vector",
+      "Dropping tokens that are rarely used",
+      "Batching user queries for the GPU"
+    ],
+    "correct": "Splitting documents into passages before embedding",
+    "hint": "Whole books make poor search results."
+  },
+  {
+    "id": "ai-m-17",
+    "category": "ai-ml",
+    "difficulty": "medium",
+    "question": "What does weight quantization do?",
+    "options": [
+      "Removes the least useful layers from the network",
+      "Stores weights in lower-precision numeric formats",
+      "Replaces weights with random noise",
+      "Trains the model on fewer examples"
+    ],
+    "correct": "Stores weights in lower-precision numeric formats",
+    "hint": "Think int8 or 4-bit instead of float32."
+  },
+  {
+    "id": "ai-h-01",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "Why does attention divide dot products by the square root of the key dimension?",
+    "options": [
+      "To make the keys orthogonal to queries",
+      "To keep the output sequence the same length as the input",
+      "To stop large scores from saturating the softmax",
+      "To reduce the number of attention heads"
+    ],
+    "correct": "To stop large scores from saturating the softmax",
+    "hint": "Big dimension, big dot products, flat gradients."
+  },
+  {
+    "id": "ai-h-02",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "How does DPO differ from classic RLHF?",
+    "options": [
+      "It needs a larger separate reward model than RLHF",
+      "It trains only on unlabeled pretraining text",
+      "It replaces human preferences with random pairs",
+      "It learns from preference pairs without a reward model"
+    ],
+    "correct": "It learns from preference pairs without a reward model",
+    "hint": "Direct, as the name hints; fewer moving parts."
+  },
+  {
+    "id": "ai-h-03",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "What does a KV cache store during LLM inference?",
+    "options": [
+      "Past keys and values so new tokens skip recomputation",
+      "The final output probabilities for each prompt",
+      "The tokenizer merges for rare words",
+      "Gradients kept for the next backward pass"
+    ],
+    "correct": "Past keys and values so new tokens skip recomputation",
+    "hint": "Autoregressive decoding would otherwise redo the same work every token."
+  },
+  {
+    "id": "ai-h-04",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "For a fixed compute budget, the 2022 Chinchilla study found the best results come from scaling what?",
+    "options": [
+      "Parameters only, with a fixed token budget",
+      "Parameters and tokens roughly in proportion",
+      "Batch size only, with a fixed model size",
+      "Context length only, with a fixed training dataset"
+    ],
+    "correct": "Parameters and tokens roughly in proportion",
+    "hint": "Bigger models were being starved of data."
+  },
+  {
+    "id": "ai-h-05",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "What does the kernel trick let an SVM do?",
+    "options": [
+      "Train without any labeled examples",
+      "Replace the margin with a decision tree",
+      "Get feature-space inner products with no explicit map",
+      "Guarantee zero training error on any dataset"
+    ],
+    "correct": "Get feature-space inner products with no explicit map",
+    "hint": "You get the high-dimensional benefit without paying the high-dimensional bill."
+  },
+  {
+    "id": "ai-h-06",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "LayerNorm differs from BatchNorm in that it normalizes...",
+    "options": [
+      "Across the batch for each feature",
+      "Across all layers of the network at once",
+      "Across the sequence axis only, never across features",
+      "Across the features of each single example"
+    ],
+    "correct": "Across the features of each single example",
+    "hint": "It does not care how big your batch is."
+  },
+  {
+    "id": "ai-h-07",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "Language-model perplexity equals what?",
+    "options": [
+      "The exp of the mean negative log-likelihood per token",
+      "The average probability of the correct token",
+      "The logarithm of the vocabulary size",
+      "The fraction of validation tokens predicted exactly right"
+    ],
+    "correct": "The exp of the mean negative log-likelihood per token",
+    "hint": "Think of the effective number of choices the model is torn between per token."
+  },
+  {
+    "id": "ai-h-08",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "How does byte-pair encoding build its vocabulary?",
+    "options": [
+      "Splits words using a hand-built dictionary",
+      "Repeatedly merges the most frequent adjacent pairs",
+      "Clusters embeddings of whole words",
+      "Keeps only the most frequent whole words in the corpus"
+    ],
+    "correct": "Repeatedly merges the most frequent adjacent pairs",
+    "hint": "Frequent neighbors get glued together, round after round."
+  },
+  {
+    "id": "ai-h-09",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "Why can L1 regularization produce exactly zero weights?",
+    "options": [
+      "Its penalty grows faster for small weights",
+      "It deletes the smallest weights after each epoch",
+      "Its penalty has a constant pull toward zero",
+      "It forces all weights to sum to one"
+    ],
+    "correct": "Its penalty has a constant pull toward zero",
+    "hint": "Compare the slope of |w| and w^2 as w approaches 0."
+  },
+  {
+    "id": "ai-h-10",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "What is benchmark contamination?",
+    "options": [
+      "Hardware noise corrupting benchmark runs",
+      "Prompts that contain typos or errors",
+      "Graders disagreeing about the correct answers",
+      "Test items leaking into the training data"
+    ],
+    "correct": "Test items leaking into the training data",
+    "hint": "The model may have seen the exam beforehand."
+  },
+  {
+    "id": "ai-h-11",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "What does the causal mask in a decoder-only transformer do?",
+    "options": [
+      "Blocks each position from attending to later tokens",
+      "Hides padding tokens from the loss",
+      "Masks random tokens for denoising-style training",
+      "Prevents attention between different heads"
+    ],
+    "correct": "Blocks each position from attending to later tokens",
+    "hint": "Predicting token t must not use anything after t."
+  },
+  {
+    "id": "ai-h-12",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "A classifier is well calibrated when its predicted probabilities...",
+    "options": [
+      "Always sum to more than one",
+      "Match the observed frequency of the outcomes",
+      "Never exceed 0.9 on any example",
+      "Stay below the model's measured accuracy"
+    ],
+    "correct": "Match the observed frequency of the outcomes",
+    "hint": "Confidence should be an honest number, not just a ranking."
+  },
+  {
+    "id": "ai-h-13",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "What does gradient checkpointing trade?",
+    "options": [
+      "Lower accuracy for faster inference",
+      "Larger batches in exchange for fewer total parameters",
+      "Extra recomputation for lower activation memory",
+      "Disk space for GPU clock speed"
+    ],
+    "correct": "Extra recomputation for lower activation memory",
+    "hint": "It is how very deep networks fit on a limited-memory GPU during backprop."
+  },
+  {
+    "id": "ai-h-14",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "Standard self-attention cost grows how with sequence length n?",
+    "options": [
+      "Linearly, O(n)",
+      "Log-linearly, O(n log n)",
+      "Cubically, O(n^3)",
+      "Quadratically, O(n^2)"
+    ],
+    "correct": "Quadratically, O(n^2)",
+    "hint": "Every token looks at every other token."
+  },
+  {
+    "id": "ai-h-15",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "What kind of index is HNSW used for in vector search?",
+    "options": [
+      "A layered graph for approximate nearest neighbors",
+      "A sorted B-tree over token counts",
+      "A hash table keyed by exact text",
+      "A compressed bitmap index over every stored document ID"
+    ],
+    "correct": "A layered graph for approximate nearest neighbors",
+    "hint": "Think skip lists, but each node links to near neighbors across levels."
+  },
+  {
+    "id": "ai-h-16",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "PCA finds principal components as which mathematical objects?",
+    "options": [
+      "Medians of each feature column",
+      "Eigenvectors of the data covariance matrix",
+      "Cluster centroids with the maximum local density",
+      "Rows of the label matrix"
+    ],
+    "correct": "Eigenvectors of the data covariance matrix",
+    "hint": "Directions along which the data varies most."
+  },
+  {
+    "id": "ai-h-17",
+    "category": "ai-ml",
+    "difficulty": "hard",
+    "question": "In a mixture-of-experts layer, what does the router do?",
+    "options": [
+      "Splits training data among GPUs evenly",
+      "Averages all experts with equal weights",
+      "Selects a few expert subnetworks to process each token",
+      "Chooses the tokenizer vocabulary for each token"
+    ],
+    "correct": "Selects a few expert subnetworks to process each token",
+    "hint": "Only a few specialists get to work on any given token."
+  },
+  {
+    "id": "cs-e-01",
+    "category": "cs",
+    "difficulty": "easy",
+    "question": "Which ordering does a stack follow?",
+    "options": [
+      "First in, first out",
+      "Smallest key first",
+      "Random access order",
+      "Last in, first out"
+    ],
+    "correct": "Last in, first out",
+    "hint": "Think of a pile of plates."
+  },
+  {
+    "id": "cs-e-02",
+    "category": "cs",
+    "difficulty": "easy",
+    "question": "Average-case lookup time in a well-designed hash table is...",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(log n)",
+      "O(n log n)"
+    ],
+    "correct": "O(1)",
+    "hint": "That is the whole reason people use them."
+  },
+  {
+    "id": "cs-e-03",
+    "category": "cs",
+    "difficulty": "easy",
+    "question": "What is decimal 10 in binary?",
+    "options": [
+      "1001",
+      "1010",
+      "1100",
+      "1110"
+    ],
+    "correct": "1010",
+    "hint": "Place values from the right: 1, 2, 4, 8."
+  },
+  {
+    "id": "cs-m-01",
+    "category": "cs",
+    "difficulty": "medium",
+    "question": "Binary search achieves O(log n) on which kind of input?",
+    "options": [
+      "Any unsorted array",
+      "A sorted linked list",
+      "Sorted data with constant-time random access",
+      "A hash table with chained buckets"
+    ],
+    "correct": "Sorted data with constant-time random access",
+    "hint": "It needs order, and it needs to jump to the middle cheaply."
+  },
+  {
+    "id": "cs-m-02",
+    "category": "cs",
+    "difficulty": "medium",
+    "question": "Dijkstra's algorithm can give wrong answers when the graph has...",
+    "options": [
+      "Cycles of any kind",
+      "More than one source node",
+      "Edges with weight zero",
+      "Edges with negative weights"
+    ],
+    "correct": "Edges with negative weights",
+    "hint": "It assumes that once a node is settled, nothing could be cheaper later."
+  },
+  {
+    "id": "cs-m-03",
+    "category": "cs",
+    "difficulty": "medium",
+    "question": "Which of these problems is NP-complete?",
+    "options": [
+      "Boolean satisfiability (SAT)",
+      "Sorting n integers",
+      "Shortest path with non-negative weights",
+      "Finding the minimum of an array"
+    ],
+    "correct": "Boolean satisfiability (SAT)",
+    "hint": "It was the very first problem proven so."
+  },
+  {
+    "id": "cs-h-01",
+    "category": "cs",
+    "difficulty": "hard",
+    "question": "Which statement about the halting problem is correct?",
+    "options": [
+      "It is solvable in exponential time",
+      "No general algorithm can decide it for all programs",
+      "It is solvable only on quantum computers with enough qubits",
+      "It is NP-complete but decidable"
+    ],
+    "correct": "No general algorithm can decide it for all programs",
+    "hint": "Turing settled this question in 1936."
+  },
+  {
+    "id": "cs-h-02",
+    "category": "cs",
+    "difficulty": "hard",
+    "question": "What is the solution of T(n) = 2T(n/2) + n?",
+    "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(n log n)",
+      "O(n^2 log n)"
+    ],
+    "correct": "O(n log n)",
+    "hint": "Each recursion level does n work in total; count the levels."
+  },
+  {
+    "id": "cs-h-03",
+    "category": "cs",
+    "difficulty": "hard",
+    "question": "In the CAP theorem, a system under network partition must trade off which two properties?",
+    "options": [
+      "Consistency and durability",
+      "Availability and latency",
+      "Partition tolerance and throughput",
+      "Consistency and availability"
+    ],
+    "correct": "Consistency and availability",
+    "hint": "The P is not up for negotiation; pick between the other two."
+  },
+  {
+    "id": "code-e-01",
+    "category": "coding",
+    "difficulty": "easy",
+    "question": "In JavaScript, what does `typeof null` return?",
+    "options": [
+      "\"object\"",
+      "\"null\"",
+      "\"undefined\"",
+      "\"number\""
+    ],
+    "correct": "\"object\"",
+    "hint": "A famous historical quirk of the language."
+  },
+  {
+    "id": "code-e-02",
+    "category": "coding",
+    "difficulty": "easy",
+    "question": "In Python 3, what does `3 // 2` evaluate to?",
+    "options": [
+      "1.5",
+      "1",
+      "2",
+      "0"
+    ],
+    "correct": "1",
+    "hint": "Integer-style division; mind which way the result rounds."
+  },
+  {
+    "id": "code-e-03",
+    "category": "coding",
+    "difficulty": "easy",
+    "question": "In JavaScript, what does `\"5\" + 3` evaluate to?",
+    "options": [
+      "8",
+      "\"8\"",
+      "\"53\"",
+      "\"5+3\""
+    ],
+    "correct": "\"53\"",
+    "hint": "One operand is a string, so JavaScript coerces the other."
+  },
+  {
+    "id": "code-m-01",
+    "category": "coding",
+    "difficulty": "medium",
+    "question": "Python: `def f(x, a=[]): a.append(x); return a`. After `f(1)`, what does `f(2)` return?",
+    "options": [
+      "[2]",
+      "[1]",
+      "[1, 2, 2]",
+      "[1, 2]"
+    ],
+    "correct": "[1, 2]",
+    "hint": "Defaults are evaluated once, when the function is defined."
+  },
+  {
+    "id": "code-m-02",
+    "category": "coding",
+    "difficulty": "medium",
+    "question": "In JavaScript, `0.1 + 0.2 === 0.3` evaluates to what?",
+    "options": [
+      "false",
+      "true",
+      "undefined",
+      "NaN"
+    ],
+    "correct": "false",
+    "hint": "Binary floating point cannot store these exactly."
+  },
+  {
+    "id": "code-m-03",
+    "category": "coding",
+    "difficulty": "medium",
+    "question": "What is the worst-case time complexity of merge sort?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n^2)",
+      "O(n log^2 n)"
+    ],
+    "correct": "O(n log n)",
+    "hint": "Unlike its famous rival, it never degrades."
+  },
+  {
+    "id": "code-h-01",
+    "category": "coding",
+    "difficulty": "hard",
+    "question": "In JavaScript, what does `[1,2,3].map(parseInt)` return?",
+    "options": [
+      "[1, 2, 3]",
+      "[NaN, NaN, NaN]",
+      "[1, NaN, NaN]",
+      "[1, 2, NaN]"
+    ],
+    "correct": "[1, NaN, NaN]",
+    "hint": "map passes the index as a second argument, and parseInt reads it as a radix."
+  },
+  {
+    "id": "code-h-02",
+    "category": "coding",
+    "difficulty": "hard",
+    "question": "Python: `a = [[0]*2]*2; a[0][0] = 1; print(a)` outputs what?",
+    "options": [
+      "[[1, 0], [0, 0]]",
+      "[[0, 0], [1, 0]]",
+      "[[1, 1], [0, 0]]",
+      "[[1, 0], [1, 0]]"
+    ],
+    "correct": "[[1, 0], [1, 0]]",
+    "hint": "How many distinct inner lists did that multiplication actually create?"
+  },
+  {
+    "id": "code-h-03",
+    "category": "coding",
+    "difficulty": "hard",
+    "question": "Building a binary heap from n items with bottom-up heapify takes what time?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "correct": "O(n)",
+    "hint": "Most nodes sit near the bottom and barely move."
+  },
+  {
+    "id": "os-e-01",
+    "category": "os",
+    "difficulty": "easy",
+    "question": "What does the Linux command `pwd` print?",
+    "options": [
+      "The current user password",
+      "The current working directory path",
+      "The running process list",
+      "The current user's home folder"
+    ],
+    "correct": "The current working directory path",
+    "hint": "It answers \"where am I?\"."
+  },
+  {
+    "id": "os-e-02",
+    "category": "os",
+    "difficulty": "easy",
+    "question": "What is a process?",
+    "options": [
+      "A file stored on disk",
+      "A kind of hardware interrupt",
+      "A running instance of a program",
+      "A user account on the system"
+    ],
+    "correct": "A running instance of a program",
+    "hint": "A program is a recipe; this is someone actually cooking it."
+  },
+  {
+    "id": "os-e-03",
+    "category": "os",
+    "difficulty": "easy",
+    "question": "What does `ls` do in a Unix shell?",
+    "options": [
+      "Locks a file for editing",
+      "Loads a shared library",
+      "Logs the current session out",
+      "Lists directory contents"
+    ],
+    "correct": "Lists directory contents",
+    "hint": "Two letters, short for what it shows."
+  },
+  {
+    "id": "os-m-01",
+    "category": "os",
+    "difficulty": "medium",
+    "question": "Which is one of the four necessary conditions for deadlock?",
+    "options": [
+      "Circular wait",
+      "Priority inversion",
+      "Round-robin scheduling",
+      "Demand paging"
+    ],
+    "correct": "Circular wait",
+    "hint": "A chain of processes each waiting on the next, ending back at the start."
+  },
+  {
+    "id": "os-m-02",
+    "category": "os",
+    "difficulty": "medium",
+    "question": "When does a page fault occur?",
+    "options": [
+      "When the CPU overheats and throttles",
+      "When the accessed page is not present in RAM",
+      "When two threads race on a shared variable",
+      "When a file exceeds the disk quota"
+    ],
+    "correct": "When the accessed page is not present in RAM",
+    "hint": "The OS must go and fetch something from disk."
+  },
+  {
+    "id": "os-m-03",
+    "category": "os",
+    "difficulty": "medium",
+    "question": "Threads of one process share what?",
+    "options": [
+      "The same program counter",
+      "The same call stack",
+      "The same address space",
+      "The same CPU register values"
+    ],
+    "correct": "The same address space",
+    "hint": "They differ in stacks and registers, not in what they can see in memory."
+  },
+  {
+    "id": "os-h-01",
+    "category": "os",
+    "difficulty": "hard",
+    "question": "Belady's anomaly, where more frames cause more page faults, can occur with which policy?",
+    "options": [
+      "LRU page replacement",
+      "Optimal page replacement",
+      "Most-recently-used page replacement",
+      "FIFO page replacement"
+    ],
+    "correct": "FIFO page replacement",
+    "hint": "The policy that evicts purely by age, not by use."
+  },
+  {
+    "id": "os-h-02",
+    "category": "os",
+    "difficulty": "hard",
+    "question": "What does `fork()` return in a POSIX system?",
+    "options": [
+      "0 in the child and the child PID in the parent",
+      "The parent PID in both processes",
+      "The parent PID in the child and 0 in the parent",
+      "The child PID in both processes"
+    ],
+    "correct": "0 in the child and the child PID in the parent",
+    "hint": "The two processes need to tell themselves apart."
+  },
+  {
+    "id": "os-h-03",
+    "category": "os",
+    "difficulty": "hard",
+    "question": "What is priority inversion?",
+    "options": [
+      "A high-priority task is scheduled twice in a row by mistake",
+      "A low-priority lock holder blocks a high-priority task",
+      "Priorities get reversed after a context switch",
+      "A task loses its priority when it sleeps"
+    ],
+    "correct": "A low-priority lock holder blocks a high-priority task",
+    "hint": "The one that should win ends up waiting for a loser."
+  },
+  {
+    "id": "db-e-01",
+    "category": "dbms",
+    "difficulty": "easy",
+    "question": "Which SQL clause filters rows by a condition?",
+    "options": [
+      "ORDER BY",
+      "GROUP BY",
+      "WHERE",
+      "LIMIT"
+    ],
+    "correct": "WHERE",
+    "hint": "Where do you want your rows to come from?"
+  },
+  {
+    "id": "db-e-02",
+    "category": "dbms",
+    "difficulty": "easy",
+    "question": "A primary key must be...",
+    "options": [
+      "Unique but allowed to be null",
+      "Numeric and auto-incrementing",
+      "Indexed and nullable",
+      "Unique and non-null"
+    ],
+    "correct": "Unique and non-null",
+    "hint": "It is how each row gets its identity."
+  },
+  {
+    "id": "db-e-03",
+    "category": "dbms",
+    "difficulty": "easy",
+    "question": "What does a SQL JOIN do?",
+    "options": [
+      "Combines rows from tables using related columns",
+      "Merges two databases into one backup file",
+      "Deletes duplicates between two tables",
+      "Copies a table into a new schema"
+    ],
+    "correct": "Combines rows from tables using related columns",
+    "hint": "Related tables, one result set."
+  },
+  {
+    "id": "db-m-01",
+    "category": "dbms",
+    "difficulty": "medium",
+    "question": "What does the \"I\" in ACID mean?",
+    "options": [
+      "Every query uses an index automatically",
+      "Transactions cannot see each other's uncommitted work",
+      "Committed data survives a crash",
+      "Constraints are re-checked before every single query runs"
+    ],
+    "correct": "Transactions cannot see each other's uncommitted work",
+    "hint": "Transactions behave as if alone, in a manner of speaking."
+  },
+  {
+    "id": "db-m-02",
+    "category": "dbms",
+    "difficulty": "medium",
+    "question": "What does a LEFT JOIN return?",
+    "options": [
+      "Only rows that match in both tables",
+      "All rows from both tables, matched or not",
+      "All left rows, with NULLs for missing right matches",
+      "Only left rows with no match on the right"
+    ],
+    "correct": "All left rows, with NULLs for missing right matches",
+    "hint": "The left table never loses anyone."
+  },
+  {
+    "id": "db-m-03",
+    "category": "dbms",
+    "difficulty": "medium",
+    "question": "What is the usual trade-off of adding an index?",
+    "options": [
+      "Faster writes, slower reads and much less storage",
+      "Faster reads and writes at no cost",
+      "Smaller tables but slower joins",
+      "Faster reads, slower writes and extra storage"
+    ],
+    "correct": "Faster reads, slower writes and extra storage",
+    "hint": "There is no free lunch, only a lunch with a small cover charge."
+  },
+  {
+    "id": "db-h-01",
+    "category": "dbms",
+    "difficulty": "hard",
+    "question": "In standard SQL, what does `NULL = NULL` evaluate to?",
+    "options": [
+      "NULL (unknown)",
+      "TRUE",
+      "FALSE",
+      "An error is raised"
+    ],
+    "correct": "NULL (unknown)",
+    "hint": "Unknown equals unknown is not something you can be sure of."
+  },
+  {
+    "id": "db-h-02",
+    "category": "dbms",
+    "difficulty": "hard",
+    "question": "What does write-ahead logging require?",
+    "options": [
+      "Data pages are written before any log record",
+      "Log records are flushed to disk before data pages",
+      "Every write is mirrored to a replica first",
+      "Logs are deleted once a transaction starts"
+    ],
+    "correct": "Log records are flushed to disk before data pages",
+    "hint": "Write the diary entry before touching the house."
+  },
+  {
+    "id": "db-h-03",
+    "category": "dbms",
+    "difficulty": "hard",
+    "question": "In a B+ tree index, where are the data entries stored?",
+    "options": [
+      "In every node, root included",
+      "Only in the root node",
+      "Only in the leaf nodes",
+      "In the internal nodes only"
+    ],
+    "correct": "Only in the leaf nodes",
+    "hint": "Internal nodes are only signposts."
+  },
+  {
+    "id": "net-e-01",
+    "category": "networking",
+    "difficulty": "easy",
+    "question": "What does HTTP status 404 mean?",
+    "options": [
+      "The server crashed with an internal error",
+      "Access is forbidden",
+      "The request timed out",
+      "The requested resource was not found"
+    ],
+    "correct": "The requested resource was not found",
+    "hint": "The server is fine; the thing you want is not there."
+  },
+  {
+    "id": "net-e-02",
+    "category": "networking",
+    "difficulty": "easy",
+    "question": "Which port does HTTPS use by default?",
+    "options": [
+      "443",
+      "80",
+      "22",
+      "8080"
+    ],
+    "correct": "443",
+    "hint": "Not the plain-HTTP port."
+  },
+  {
+    "id": "net-e-03",
+    "category": "networking",
+    "difficulty": "easy",
+    "question": "What does DNS do?",
+    "options": [
+      "Encrypts traffic between browsers",
+      "Translates domain names to IP addresses",
+      "Assigns IP addresses to devices",
+      "Routes packets between networks"
+    ],
+    "correct": "Translates domain names to IP addresses",
+    "hint": "It is the phone book of the internet."
+  },
+  {
+    "id": "net-m-01",
+    "category": "networking",
+    "difficulty": "medium",
+    "question": "What is the TCP three-way handshake sequence?",
+    "options": [
+      "SYN, ACK, FIN",
+      "ACK, SYN, SYN-ACK",
+      "SYN, SYN-ACK, ACK",
+      "SYN, SYN, ACK"
+    ],
+    "correct": "SYN, SYN-ACK, ACK",
+    "hint": "Hello, hello-back, hello-confirmed."
+  },
+  {
+    "id": "net-m-02",
+    "category": "networking",
+    "difficulty": "medium",
+    "question": "What is the dotted-decimal netmask for a /24 network?",
+    "options": [
+      "255.255.0.0",
+      "255.255.255.128",
+      "255.0.0.0",
+      "255.255.255.0"
+    ],
+    "correct": "255.255.255.0",
+    "hint": "Count 24 one-bits in groups of eight."
+  },
+  {
+    "id": "net-m-03",
+    "category": "networking",
+    "difficulty": "medium",
+    "question": "What does ARP resolve?",
+    "options": [
+      "IPv4 addresses to MAC addresses",
+      "Domain names to IP addresses",
+      "MAC addresses to ports",
+      "Hostnames to TLS certificates"
+    ],
+    "correct": "IPv4 addresses to MAC addresses",
+    "hint": "Who has this IP? Tell me your hardware address."
+  },
+  {
+    "id": "net-h-01",
+    "category": "networking",
+    "difficulty": "hard",
+    "question": "During TCP slow start, the congestion window grows how?",
+    "options": [
+      "Adds one segment per round trip",
+      "Roughly doubles every round trip",
+      "Stays fixed until a loss occurs",
+      "Halves each round trip"
+    ],
+    "correct": "Roughly doubles every round trip",
+    "hint": "It is only \"slow\" compared to what comes next."
+  },
+  {
+    "id": "net-h-02",
+    "category": "networking",
+    "difficulty": "hard",
+    "question": "QUIC is built on top of which transport protocol?",
+    "options": [
+      "TCP",
+      "SCTP",
+      "UDP",
+      "ICMP"
+    ],
+    "correct": "UDP",
+    "hint": "It reimplements reliability on its own, so it needs a lighter base."
+  },
+  {
+    "id": "net-h-03",
+    "category": "networking",
+    "difficulty": "hard",
+    "question": "BGP is best described as what kind of protocol?",
+    "options": [
+      "A link-state protocol inside one network",
+      "A distance-vector protocol for Ethernet LAN switches",
+      "A name-resolution protocol for routers",
+      "A path-vector protocol between autonomous systems"
+    ],
+    "correct": "A path-vector protocol between autonomous systems",
+    "hint": "It glues together the independent networks of the internet."
+  },
+  {
+    "id": "gen-e-01",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "What does HTML stand for?",
+    "options": [
+      "HyperText Markup Language",
+      "High Transfer Machine Language",
+      "HyperText Management Layer",
+      "Home Tool Markup Language"
+    ],
+    "correct": "HyperText Markup Language",
+    "hint": "The language that structures every web page with tags."
+  },
+  {
+    "id": "gen-e-02",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "What does CPU stand for?",
+    "options": [
+      "Computer Power Utility",
+      "Central Processing Unit",
+      "Central Program Updater",
+      "Core Peripheral Unit"
+    ],
+    "correct": "Central Processing Unit",
+    "hint": "It fetches, decodes and executes instructions."
+  },
+  {
+    "id": "gen-e-03",
+    "category": "general",
+    "difficulty": "easy",
+    "question": "Who created the Linux kernel?",
+    "options": [
+      "Dennis Ritchie",
+      "Richard Stallman",
+      "Linus Torvalds",
+      "Bill Gates"
+    ],
+    "correct": "Linus Torvalds",
+    "hint": "A Finnish student started it in 1991."
+  },
+  {
+    "id": "gen-m-01",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "Unix was originally developed at which organization?",
+    "options": [
+      "Xerox PARC",
+      "IBM Research",
+      "MIT Lincoln Lab",
+      "Bell Labs"
+    ],
+    "correct": "Bell Labs",
+    "hint": "The same place that gave us the transistor."
+  },
+  {
+    "id": "gen-m-02",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "Moore's law originally observed doubling of what?",
+    "options": [
+      "Transistors per integrated circuit",
+      "Clock speed per processor",
+      "Hard disk capacity per dollar",
+      "Network bandwidth per user"
+    ],
+    "correct": "Transistors per integrated circuit",
+    "hint": "It is about chip density, not speed."
+  },
+  {
+    "id": "gen-m-03",
+    "category": "general",
+    "difficulty": "medium",
+    "question": "Ada Lovelace is credited with publishing the first algorithm for which machine?",
+    "options": [
+      "The Colossus computer",
+      "Babbage's Analytical Engine",
+      "The ENIAC computer",
+      "The Jacquard loom"
+    ],
+    "correct": "Babbage's Analytical Engine",
+    "hint": "Mechanical, designed by her collaborator in the 1830s."
+  },
+  {
+    "id": "gen-h-01",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "Turing's 1936 machine model addressed which problem posed by Hilbert?",
+    "options": [
+      "The traveling salesman shortest-route problem",
+      "The four color problem",
+      "The Entscheidungsproblem (decision problem)",
+      "Fermat's last theorem"
+    ],
+    "correct": "The Entscheidungsproblem (decision problem)",
+    "hint": "A German word about deciding the provability of statements."
+  },
+  {
+    "id": "gen-h-02",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "Original ASCII used how many bits per character?",
+    "options": [
+      "8",
+      "6",
+      "16",
+      "7"
+    ],
+    "correct": "7",
+    "hint": "Fewer than the byte that later extended it."
+  },
+  {
+    "id": "gen-h-03",
+    "category": "general",
+    "difficulty": "hard",
+    "question": "UTF-8 was famously designed by which pair?",
+    "options": [
+      "Ken Thompson and Rob Pike",
+      "Dennis Ritchie and Brian Kernighan",
+      "Vint Cerf and Bob Kahn",
+      "Larry Wall and Guido van Rossum"
+    ],
+    "correct": "Ken Thompson and Rob Pike",
+    "hint": "Two Plan 9 colleagues designed it in 1992."
+  }
+]

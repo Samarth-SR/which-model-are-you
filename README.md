@@ -16,3 +16,15 @@ npm run preview   # serve dist/
 
 - [DESIGN.md](DESIGN.md): visual direction, tokens, motion and screen specs.
 - `legacy/`: the earlier prototype, kept for reference only.
+
+## Project layout
+
+| Path | What |
+|---|---|
+| `src/scoring.js` | Pure scoring rules and ladder placement |
+| `src/draw.js` | Category plan, adaptive difficulty, swap, option shuffle |
+| `src/storage.js` | Leaderboard and settings in localStorage (`wmay:v1`) |
+| `src/data/questions.json` | 105 questions (fact-checked: [docs/fact-check.md](docs/fact-check.md)) |
+| `src/data/models.json` | 35 real models, ranked, with `asOf` and `source` |
+| `scripts/simulate.js` | Simulates 10,000 runs per player type; writes `scripts/simulation-summary.md` |
+| `tests/` | Vitest: scoring, draw, storage, data schema + bias, anti-spam |
