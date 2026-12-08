@@ -1,0 +1,70 @@
+/* Design tokens: see DESIGN.md §2. Components must use these, never raw values. */
+:root {
+  /* colour */
+  --bg: #0b0b0c;
+  --bg-raised: #141415;
+  --bg-hover: #1c1c1e;
+  --line: #2a2a2c;
+  --line-strong: #55555a;
+  --fg: #edede6;
+  --fg-muted: #9a9a92;
+  --fg-faint: #6e6e68;
+  --accent: #c6ff3d;
+  --on-accent: #0b0b0c;
+  --pass: #3ee08f;
+  --fail: #ff5c4d;
+  --warn: #ffb547;
+
+  /* type */
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: clamp(1.25rem, 1rem + 1.2vw, 1.625rem);
+  --fs-q: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+  --fs-xl: clamp(2.75rem, 1.5rem + 5.5vw, 5.5rem);
+  --fs-hero: clamp(3rem, 1rem + 9vw, 8.5rem);
+  --lh-display: 1.05;
+  --lh-body: 1.5;
+  --track-label: 0.08em;
+  --track-display: -0.02em;
+
+  /* space */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --w-quiz: 46rem;
+  --w-wide: 76rem;
+
+  /* shape */
+  --r-0: 0;
+  --r-1: 2px;
+  --hit: 44px;
+  --row: 56px;
+  --focus: 2px solid var(--accent);
+
+  /* motion */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+  --stagger: 40ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 120ms;
+    --dur-3: 120ms;
+    --stagger: 0ms;
+  }
+}

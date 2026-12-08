@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Which Model Are You?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* CSS custom properties - dark/light mode */
+    :root {
+      --bg: #0a0a0f;
+      --bg-subtle: #12121a;
+      --fg: #e8e8f0;
+      --muted: #6a6a80;
+      --accent: #00f5d4;
+      --accent-dim: rgba(0, 245, 212, 0.15);
+      --card: #1a1a24;
+      --border: #2a2a3a;
+      --error: #ff3366;
+      --success: #00ff88;
+      --warning: #ffcc33;
+    }
+  
+    [data-theme="light"] {
+      --bg: #f5f5f0;
+      --bg-subtle: #ffffff;
+      --fg: #1a1a24;
+      --muted: #7a7a8c;
+      --accent: #0066ff;
+      --accent-dim: rgba(0, 102, 255, 0.1);
+      --card: #ffffff;
+      --border: #e0e0e0;
+      --error: #cc0033;
+      --success: #006600;
+      --warning: #996600;
+    }
+  
+    * {
+      box-sizing: border-box;
+    }
+  
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      touch-action: none;
+    }
+  
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0s !important;
+        transition-duration: 0s !important;
+      }
+    }
+  
+    /* CRT background effect */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 245, 212, 0.03), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 102, 255, 0.02), transparent 50%);
+      z-index: -1;
+    }
+  
+    .crt-scanlines::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 2px,
+        rgba(0, 0, 0, 0.1) 4px
+      );
+      z-index: 100;
+      opacity: 0.3;
+    }
+  
+    /* Mascot container */
+    #mascot-container {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 300px;
+      height: 300px;
+      pointer-events: none;
+      z-index: 50;
+    }
+  
+    /* Splash screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      background: var(--bg);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+  
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+  
+    .mascot-svg {
+      width: 200px;
+      height: 200px;
+      filter: drop-shadow(0 0 20px rgba(0, 245, 212, 0.4));
+    }
+  
+    .splash-title {
+      margin-top: 30px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 0.3em;
+      color: var(--fg);
+      text-shadow: 0 0 30px var(--accent);
+    }
+  
+    .splash-subtitle {
+      margin-top: 15px;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+  
+    /* Quiz area */
+    #quiz-area {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+    }
+  
+    #quiz-area.active {
+      display: flex;
+    }
+  
+    .quiz-container {
+      width: 100%;
+      max-width: 600px;
+      padding: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+    }
+  
+    /* Question display */
+    .question-counter {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+  
+    .question-text {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+  
+    /* Timer */
+    .timer-wrapper {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+  
+    .timer-ring {
+      width: 40px;
+      height: 40px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      transform: rotate(-90deg);
+      animation: timer-spin 20s linear forwards;
+    }
+  
+    @keyframes timer-spin {
+      to { transform: rotate(360deg); }
+    }
+  
+    .timer-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+  
+    .timer-progress {
+      width: 0%;
+      height: 4px;
+      background: var(--accent-dim);
+      position: fixed;
+      top: 70px;
+      left: 20px;
+      right: 20px;
+      z-index: 200;
+    }
+  
+    /* Options */
+    .options {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+  
+    .option-btn {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+  
+    .option-btn:hover:not(:disabled) {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--fg);
+    }
+  
+    .option-btn:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  
+    .option-btn.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+  
+    .option-btn.wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: #fff;
+    }
+  
+    /* Lifelines */
+    .lifelines {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  
+    .lifeline-btn {
+      padding: 0.5rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+  
+    .lifeline-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--fg);
+    }
+  
+    .lifeline-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  
+    .lifeline-btn[data-lifeline="50-50"]:disabled { color: var(--muted); }
+    .lifeline-btn[data-lifeline="reroll"]:disabled { color: var(--muted); }
+    .lifeline-btn[data-lifeline="hint"]:disabled { color: var(--muted); }
+  
+    /* Progress bar */
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      margin-top: 1.5rem;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+  
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+  
+    /* Model reveal */
+    #model-reveal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.8);
+    }
+  
+    #model-reveal.active {
+      display: flex;
+    }
+  
+    .model-card {
+      padding: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      animation: card-enter 0.5s ease;
+    }
+  
+    @keyframes card-enter {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  
+    .model-tier {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  
+    .tier-bronze { background: #cd7f32; color: #fff; }
+    .tier-silver { background: #c0c0c0; color: #000; }
+    .tier-gold { background: #d4af37; color: #000; }
+    .tier-holographic { 
+      background: linear-gradient(135deg, #bf57ec, #7873f5); 
+      color: #fff; 
+      box-shadow: 0 0 30px rgba(120, 115, 245, 0.5); 
+    }
+  
+    /* Model Zoo */
+    #model-zoo {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      background: rgba(0, 0, 0, 0.9);
+    }
+  
+    #model-zoo.active {
+      display: flex;
+    }
+  
+    .zoo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      max-width: 900px;
+      padding: 1rem;
+    }
+  
+    .unlock-card {
+      padding: 1rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: center;
+    }
+  
+    .unlock-card.locked {
+      opacity: 0.5;
+    }
+  
+    .unlock-card.unlocked .tier-holographic {
+      display: inline-block;
+    }
+  
+    .unlock-card.locked .tier-holographic {
+      display: none;
+    }
+  
+    .copy-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 4px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+  
+    /* Confetti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3000;
+    }
+  
+    /* Sound toggle */
+    #sound-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 44px;
+      height: 44px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  
+    #sound-toggle.active {
+      background: var(--error);
+    }
+  
+    #sound-toggle.active svg {
+      fill: var(--bg);
+    }
+  
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .timer-ring {
+        animation: none;
+        transform: rotate(-90deg);
+      }
+      .progress-fill {
+        transition: none;
+      }
+    }
+  
+    /* ARIA roles */
+    [role="dialog"] {
+      padding: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+  
+    /* Skip intro key */
+    .skip-intro {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      z-index: 1001;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip intro for keyboard users -->
+  <button class="skip-intro" aria-label="Skip intro">Skip Intro</button>
+  
+  <!-- CRT overlay -->
+  <div class="crt-overlay"></div>
+  <div class="crt-scanlines"></div>
+  
+  <!-- Mascot -->
+  <div id="mascot-container"></div>
+  
+  <!-- Sound toggle -->
+  <button id="sound-toggle" aria-label="Toggle sound" role="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+      <polygon points="11 3 22 8 12 14 2 8"></polygon>
+    </svg>
+  </button>
+  
+  <!-- Quiz area -->
+  <div id="quiz-area">
+    <div class="quiz-container">
+      <div class="question-counter" id="question-counter">Question 1 of 10</div>
+      <h2 class="question-text" id="question-text" aria-live="polite"></h2>
+      
+      <div class="options" id="options" role="group" aria-label="Answer options"></div>
+      
+      <div class="lifelines" id="lifelines" role="region" aria-label="Lifelines">
+        <!-- Lifeline buttons generated by JS -->
+      </div>
+      
+      <progress class="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-label="Question progress">
+        <div class="progress-fill" id="progress-fill"></div>
+      </progress>
+    </div>
+  </div>
+  
+  <!-- Model reveal -->
+  <div id="model-reveal" role="dialog" aria-modal="true" aria-label="Model reveal">
+    <div class="model-card" id="model-card">
+      <div class="model-tier" id="model-tier"></div>
+      <h3 class="model-name" id="model-name"></h3>
+      <p class="model-specs" id="model-specs"></p>
+      <button class="copy-btn" id="copy-result" aria-label="Copy result">Copy</button>
+    </div>
+  </div>
+  
+  <!-- Model Zoo -->
+  <div id="model-zoo" role="dialog" aria-modal="true" aria-label="Model Zoo">
+    <div class="zoo-grid" id="zoo-grid"></div>
+  </div>
+  
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+  
+  <!-- Splash screen -->
+  <div id="splash-screen">
+    <svg class="mascot-svg" id="mascot-svg" viewBox="0 0 100 100" aria-hidden="true">
+      <!-- Quanta the axolotl SVG will be placed here -->
+    </svg>
+    <div class="splash-title">Which Model Are You?</div>
+    <div class="splash-subtitle">Discover your AI model match</div>
+    <button id="start-btn" style="margin-top: 2rem; padding: 1rem 2rem; background: var(--accent); color: var(--bg); border: none; border-radius: 4px; font-family: 'Orbitron', sans-serif; font-size: 1rem; letter-spacing: 0.1em; cursor: pointer;">Start Quiz</button>
+  </div>
+  
+  <script>
+    // MODELS JSON - defines all available AI models with specs
+    const MODELS = {
+      "bronze-1": {
+        name: "TinyLlama-1.1B",
+        tier: "bronze",
+        family: "llama",
+        parameters: "1.1B",
+        architecture: "Transformer",
+        hidden_dim: 3200,
+        n_heads: 24,
+        head_dim: 133,
+        context_window: 32768,
+        description: "A compact language model for edge devices",
+        color: "#cd7f32"
+      },
+      "silver-1": {
+        name: "Phi-2",
+        tier: "silver",
+        family: "phi",
+        parameters: "2.7B",
+        architecture: "Transformer",
+        hidden_dim: 2048,
+        n_heads: 32,
+        head_dim: 64,
+        context_window: 131072,
+        description: "Microsoft's efficient small model",
+        color: "#c0c0c0"
+      },
+      "gold-1": {
+        name: "Llama-3-8B",
+        tier: "gold",
+        family: "llama",
+        parameters: "8B",
+        architecture: "Transformer",
+        hidden_dim: 4096,
+        n_heads: 32,
+        head_dim: 128,
+        context_window: 131072,
+        description: "Meta's capable open-source model",
+        color: "#d4af37"
+      },
+      "holographic-1": {
+        name: "Nemotron-30B",
+        tier: "holographic",
+        family: "nemotron",
+        parameters: "30B",
+        architecture: "Transformer",
+        hidden_dim: 6144,
+        n_heads: 40,
+        head_dim: 153.6,
+        context_window: 131072,
+        description: "NVIDIA's flagship conversational model",
+        color: "#bf57ec"
+      },
+      "holographic-2": {
+        name: "Mixtral-8x7B",
+        tier: "holographic",
+        family: "mixtral",
+        parameters: "8x7B",
+        architecture: "Mixture-of-Experts",
+        hidden_dim: 8192,
+        n_heads: 64,
+        head_dim: 128,
+        context_window: 32768,
+        description: "Mixture-of-experts language model",
+        color: "#7873f5"
+      }
+    };
+    
+    // Questions bank - 90 questions across difficulties
+    const QUESTIONS = [
+      // Easy questions (first 40)
+      {
+        id: 1,
+        text: "What does LLM stand for?",
+        options: ["Low Level Machine", "Large Language Model", "Linear Learning Module", "Large Logic Model"],
+        answer: 1,
+        difficulty: "easy"
+      },
+      {
+        id: 2,
+        text: "Which of the following is a transformer architecture component?",
+        options: ["Convolutional layer", "Attention mechanism", "Pooling layer", "Recurrent cell"],
+        answer: 1,
+        difficulty: "easy"
+      },
+      {
+        id: 3,
+        text: "What is the main purpose of the attention mechanism?",
+        options: ["To reduce computation", "To focus on relevant parts of input", "To compress data", "To classify images"],
+        answer: 1,
+        difficulty: "easy"
+      },
+      {
+        id: 4,
+        text: "Which activation function is commonly used in transformer models?",
+        options: ["ReLU", "Sigmoid", "Tanh", "All of the above"],
+        answer: 3,
+        difficulty: "easy"
+      },
+      {
+        id: 5,
+        text: "What does the 'B' in GPT stand for?",
+        options: ["Binary", "Basic", "Generative", "Grammar"],
+        answer: 2,
+        difficulty: "easy"
+      },
+      {
+        id: 6,
+        text: "Which of these is NOT a typical NLP task?",
+        options: ["Translation", "Classification", "Regression", "Pixel rendering"],
+        answer: 3,
+        difficulty: "easy"
+      },
+      {
+        id: 7,
+        text: "What is temperature sampling in text generation?",
+        options: ["Controlling randomness", "Measuring heat", "Optimizing speed", "Reducing memory"],
+        answer: 0,
+        difficulty: "easy"
+      },
+      {
+        id: 8,
+        text: "Which model family uses Mixture-of-Experts architecture?",
+        options: ["Llama", "Mixtral", "Phi", "TinyLlama"],
+        answer: 1,
+        difficulty: "easy"
+      },
+      {
+        id: 9,
+        text: "What is the typical context window for many modern LLMs?",
+        options: ["2048 tokens", "8192 tokens", "32768+ tokens", "Unlimited"],
+        answer: 2,
+        difficulty: "easy"
+      },
+      {
+        id: 10,
+        text: "Which of these best describes parameter count?",
+        options: ["Number of layers", "Number of neurons", "Number of trainable weights", "Size of dataset"],
+        answer: 2,
+        difficulty: "easy"
+      },
+      // ... more questions
+    ];
+    
+    // ... rest of the app
+  </script>
+</body>
+</html>
