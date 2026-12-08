@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  CATEGORIES, mulberry32, shuffle, planCategories, pickQuestion, pickSwap, stepDifficulty,
+  CATEGORIES, AI_COUNT, mulberry32, shuffle, planCategories, pickQuestion, pickSwap, stepDifficulty,
 } from '../src/draw.js';
 
 const bank = [];
@@ -19,7 +19,8 @@ describe('draw', () => {
     for (let s = 1; s < 200; s++) {
       const plan = planCategories(mulberry32(s));
       expect(plan).toHaveLength(10);
-      expect(plan.filter((c) => c === 'ai-ml').length).toBeGreaterThanOrEqual(4);
+      expect(plan.filter((c) => c === 'ai-ml').length).toBe(AI_COUNT);
+      expect(AI_COUNT).toBeGreaterThanOrEqual(4);
       const rest = plan.filter((c) => c !== 'ai-ml');
       expect(new Set(rest).size).toBe(rest.length);
     }

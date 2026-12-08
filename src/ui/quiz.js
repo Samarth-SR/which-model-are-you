@@ -6,6 +6,7 @@ import { scoreQuestion, BASE, QUESTION_SECONDS } from '../scoring.js';
 
 const LOCK_MS = 400; // ignore clicks carried over from the previous question
 const HOLD_MS = 950; // time to read the answer state before the next question
+const MISS_HOLD_MS = 2600; // longer after a miss, so the correct answer can be read and announced
 const RING_R = 15;
 const RING_C = 2 * Math.PI * RING_R;
 const KEYS = ['A', 'B', 'C', 'D'];
@@ -28,15 +29,17 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
   const clockState = h('span', { class: 'clock-state' });
   const timer = h('div', { class: 'timer', role: 'timer', 'aria-label': 'Time left' }, ring, h('span', { class: 'clock-text' }, clock, clockState));
   const hudQ = h('span', { class: 'hud-q' });
-  const pips = h('ol', { class: 'pips', 'aria-hidden': 'true' }, Array.from({ length: RUN_LENGTH }, () => h('li')));
+  const pips = h('ol', { class: 'pips', 'aria-hidden': 'true', role: 'list' }, Array.from({ length: RUN_LENGTH }, () => h('li')));
   const tag = h('p', { class: 'qtag' });
-  const heading = h('h1', { class: 'question', id: 'question', tabindex: '-1' });
+  const qContext = h('span', { class: 'visually-hidden' });
+  const qText = h('span', { class: 'q-text' });
+  const heading = h('h1', { class: 'question', id: 'question', tabindex: '-1' }, qContext, qText);
   const options = h('div', { class: 'options', role: 'group', 'aria-labelledby': 'question' });
   const hint = h('p', { class: 'hint', hidden: true });
-  const log = h('ol', { class: 'log-list' });
+  const log = h('ol', { class: 'log-list', role: 'list' });
   const lifelineBtns = Object.fromEntries(LIFELINES.map((l) => [l.id, h('button', {
-    type: 'button', class: 'lifeline', 'aria-label': l.aria, onclick: () => useLifeline(l.id),
-  }, h('span', { class: 'll-name' }, l.short ? [h('span', { class: 'll-long' }, l.label), h('span', { class: 'll-short', 'aria-hidden': 'true' }, l.short)] : l.label), h('span', { class: 'll-cost' }, l.cost))]));
+    type: 'button', class: 'lifeline', 'aria-describedby': `ll-${l.id}`, onclick: () => useLifeline(l.id),
+  }, h('span', { class: 'll-name' }, l.short ? [h('span', { class: 'll-long' }, l.label), h('span', { class: 'll-short' }, l.short)] : l.label), h('span', { class: 'll-cost' }, l.cost))]));
 
   const el = h('section', { class: 'screen quiz', 'aria-label': 'Quiz' },
     h('div', { class: 'hud' },
@@ -46,7 +49,8 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
     h('div', { class: 'quiz-grid' },
       h('div', { class: 'quiz-main' }, tag, heading, options, hint),
       h('aside', { class: 'log', 'aria-label': 'Run log' }, h('h2', { class: 'label' }, 'Run log'), log)),
-    h('div', { class: 'lifelines', role: 'group', 'aria-label': 'Lifelines, one use each' }, Object.values(lifelineBtns)));
+    h('div', { class: 'lifelines', role: 'group', 'aria-label': 'Lifelines, one use each' }, Object.values(lifelineBtns),
+      LIFELINES.map((l) => h('span', { id: `ll-${l.id}`, class: 'visually-hidden' }, l.aria))));
 
   // --- focus tracking: leaving the tab forfeits the speed bonus for this question ---
   const markLost = () => { if (cur && !cur.answered) cur.lostFocus = true; };
@@ -57,10 +61,13 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
   function show(q, carried = []) {
     used.add(q.id);
     const now = performance.now();
-    cur = { q, options: shuffle(q.options), t0: now, frozenAt: null, lockedUntil: now + LOCK_MS, spent: carried, lostFocus: false, answered: false, warned: new Set(), lastTick: 99 };
+    cur = { q, options: shuffle(q.options), t0: now, frozenAt: carried.includes('freeze') ? 0 : null, lockedUntil: now + LOCK_MS, spent: carried,
+      lostFocus: document.hidden || !document.hasFocus(), // focus may have left during the hold, when blur can't fire again
+      answered: false, warned: new Set(), lastTick: 99 };
     const mult = BASE[q.difficulty] / 100;
     tag.textContent = `[${CATEGORY_LABEL[q.category]} · ${q.difficulty.toUpperCase()} ×${mult}]`;
-    heading.textContent = q.question;
+    qContext.textContent = `Question ${idx + 1} of ${RUN_LENGTH}, ${CATEGORY_NAME[q.category]}, ${q.difficulty}: `;
+    qText.textContent = q.question;
     hudQ.textContent = `Q ${pad(idx + 1)}/${RUN_LENGTH}`;
     hint.hidden = true;
     hint.replaceChildren();
@@ -71,10 +78,10 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
     setTimeout(() => { if (cur?.q === q) options.querySelectorAll('.option:not(.out)').forEach((b) => b.removeAttribute('aria-disabled')); }, LOCK_MS);
     timer.classList.remove('frozen', 'warn', 'timeout');
     clockState.textContent = '';
+    if (cur.frozenAt != null) { timer.classList.add('frozen'); clockState.textContent = 'FROZEN'; }
     pips.children[idx].className = 'now';
     syncLifelines();
     heading.focus({ preventScroll: false });
-    announce(`Question ${idx + 1} of ${RUN_LENGTH}. ${CATEGORY_NAME[q.category]}, ${q.difficulty}.`);
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(tick);
   }
@@ -87,7 +94,8 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
     const leftS = Math.max(0, QUESTION_SECONDS - e);
     ringFg.style.strokeDashoffset = String(RING_C * (1 - leftS / QUESTION_SECONDS));
     const whole = Math.ceil(leftS);
-    clock.textContent = `00:${pad(whole)}`;
+    const label = `00:${pad(whole)}`;
+    if (clock.textContent !== label) clock.textContent = label;
     if (cur.frozenAt == null) {
       timer.classList.toggle('warn', whole <= 5);
       if (whole <= 5 && whole > 0 && whole < cur.lastTick) sound.tick();
@@ -101,6 +109,8 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
   function answer(choice) {
     if (!cur || cur.answered) return;
     if (choice !== null && performance.now() < cur.lockedUntil) return;
+    // rAF pauses in background tabs: a click that lands before the first tick back must not beat the clock
+    if (choice !== null && cur.frozenAt == null && elapsedNow() >= QUESTION_SECONDS) choice = null;
     cur.answered = true;
     cancelAnimationFrame(raf);
     const { q } = cur;
@@ -135,7 +145,7 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
       : `${outcome === 'timeout' ? 'Time is up' : 'Fail'}. The answer was ${q.correct}.`);
 
     difficulty = stepDifficulty(difficulty, outcome === 'correct');
-    setTimeout(next, HOLD_MS);
+    setTimeout(next, outcome === 'correct' ? HOLD_MS : MISS_HOLD_MS);
   }
 
   function next() {
@@ -146,9 +156,10 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
 
   function syncLifelines() {
     for (const [id, b] of Object.entries(lifelineBtns)) {
-      const spentHere = cur?.spent.includes(id);
-      const unavailable = !left.has(id) || (id === 'swap' && !pickSwap(bank, cur.q, used));
-      b.disabled = unavailable;
+      const spentHere = cur?.spent.includes(id) && !['fifty', 'hint', 'swap'].includes(id);
+      // Used lifelines stay focusable (aria-disabled) so focus isn't dropped from the button just pressed.
+      b.toggleAttribute('aria-disabled', !left.has(id));
+      b.disabled = left.has(id) && id === 'swap' && !pickSwap(bank, cur.q, used);
       b.classList.toggle('used', !left.has(id));
       b.querySelector('.ll-cost').textContent = !left.has(id) ? (spentHere ? 'active' : 'used') : LIFELINES.find((l) => l.id === id).cost;
     }
@@ -156,11 +167,13 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
 
   function useLifeline(id) {
     if (!cur || cur.answered || !left.has(id)) return;
+    const sw = id === 'swap' ? pickSwap(bank, cur.q, used) : null;
+    if (id === 'swap' && !sw) return;
     left.delete(id);
     sound.select();
-    if (id === 'swap') {
-      const sw = pickSwap(bank, cur.q, used);
-      if (!sw) return;
+    if (sw) {
+      cur.swapped = true;
+      announce('Question swapped.');
       return show(sw, [...cur.spent, 'swap']);
     }
     cur.spent.push(id);
@@ -172,7 +185,7 @@ export function createQuiz({ bank, runNumber, sound, announce, onFinish }) {
         b.querySelector('.opt-state').textContent = 'REMOVED';
       }
       announce('Two wrong answers removed.');
-      options.querySelector('.option:not(.out)')?.focus();
+      heading.focus();
     }
     if (id === 'hint') {
       hint.replaceChildren(h('span', { class: 'label' }, 'Ask the AI'), h('span', null, cur.q.hint));

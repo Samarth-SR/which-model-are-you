@@ -7,7 +7,7 @@ export const LIFELINE_COST = { fifty: 0.3, hint: 0.2, swap: 0.1, freeze: 0 };
 // Ladder bands (tuned with scripts/simulate.js). Level 0 = bottom model, N-1 = top.
 // EXIT_BOTTOM: score to leave the bottom third. ENTER_TOP: score to reach the top third. TOP: score for #1.
 // The score needed for each level is linear between those anchors.
-export const LADDER = { EXIT_BOTTOM: 1350, ENTER_TOP: 2700, TOP: 3900 };
+export const LADDER = { EXIT_BOTTOM: 1350, ENTER_TOP: 2700, TOP: 3600 };
 
 export const readingFloor = (words) => Math.max(1.5, 0.12 * words);
 

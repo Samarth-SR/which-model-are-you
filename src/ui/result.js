@@ -13,7 +13,7 @@ export function renderResult({ model, models, score, results, runNumber, playerN
 
   const nameEl = h('span', { class: 'model-name', 'aria-hidden': 'true', style: `--len:${longestWord}` }, model.name);
   const spec = (k, v) => h('div', { class: 'spec-row' }, h('dt', null, k), h('dd', null, v));
-  const ladder = h('ol', { class: 'ladder-list', tabindex: '0', 'aria-label': `Model ladder, ${models.length} models, best first` },
+  const ladder = h('ol', { class: 'ladder-list', role: 'list', tabindex: '0', 'aria-label': `Model ladder, ${models.length} models, best first` },
     models.map((m) => h('li', { class: m.id === model.id ? 'you' : null, 'aria-current': m.id === model.id ? 'true' : null },
       h('span', { class: 'num' }, pad(m.rank)),
       h('span', { class: 'l-name' }, m.name),
@@ -39,7 +39,7 @@ export function renderResult({ model, models, score, results, runNumber, playerN
           h('div', null, h('dt', null, 'Lifelines'), h('dd', null, String(lifelines.length)))),
         h('p', { class: 'saved reveal muted', style: '--d:3', role: 'status' },
           saved.saved ? `Saved to the leaderboard at #${saved.rank}.` : 'This browser blocks storage, so the run could not be saved.'),
-        h('div', { class: 'actions reveal', style: '--d:3' },
+        h('div', { class: 'actions' },
           h('button', { type: 'button', class: 'btn primary', onclick: onAgain }, 'Run again', icon('arrow')),
           h('button', { type: 'button', class: 'btn', onclick: onBoard }, 'Leaderboard'))),
       h('section', { class: 'ladder', 'aria-labelledby': 'ladder-h' },
@@ -48,7 +48,7 @@ export function renderResult({ model, models, score, results, runNumber, playerN
         ladder),
       h('section', { class: 'runlog', 'aria-labelledby': 'log-h' },
         h('h2', { id: 'log-h', class: 'label' }, 'Run log'),
-        h('ol', { class: 'log-list' }, results.map((r, i) => h('li', { class: `log-line ${r.outcome === 'correct' ? 'pass' : 'fail'}` },
+        h('ol', { class: 'log-list', role: 'list' }, results.map((r, i) => h('li', { class: `log-line ${r.outcome === 'correct' ? 'pass' : 'fail'}` },
           h('span', null, `Q${pad(i + 1)}`),
           h('span', { class: 'log-word' }, { correct: 'PASS', wrong: 'FAIL', timeout: 'TIME' }[r.outcome]),
           h('span', null, DIFF_SHORT[r.difficulty]),

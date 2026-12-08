@@ -36,7 +36,8 @@ const announce = (msg) => { announcer.textContent = ''; requestAnimationFrame(()
 const soundBtn = h('button', { type: 'button', class: 'icon-btn', onclick: toggleSound });
 const main = h('main', { id: 'main', class: 'main' });
 const header = h('header', { class: 'topbar' },
-  h('button', { type: 'button', class: 'brand', onclick: () => go('landing'), 'aria-label': 'Which Model Are You? Home' }, 'WMAY', h('span', { class: 'brand-v' }, '/v1')),
+  h('button', { type: 'button', class: 'brand', onclick: () => go('landing'), 'aria-describedby': 'brand-desc' }, 'WMAY', h('span', { class: 'brand-v' }, '/v1')),
+  h('span', { id: 'brand-desc', class: 'visually-hidden' }, 'Which Model Are You? Back to start'),
   h('nav', { class: 'topnav', 'aria-label': 'Main' },
     h('button', { type: 'button', class: 'link', onclick: () => go('board') }, 'Leaderboard'),
     soundBtn));
@@ -66,7 +67,11 @@ function mount(node, screen) {
 }
 
 function go(screen, data) {
-  if (quiz && screen !== 'quiz') { quiz.destroy(); quiz = null; }
+  if (quiz && screen !== 'quiz') {
+    if (!window.confirm('Leave this run? It won’t be saved.')) return;
+    quiz.destroy();
+    quiz = null;
+  }
   state = { ...load(store), muted: state.muted };
   const board = leaderboard(state);
   if (screen === 'landing') {

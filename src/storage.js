@@ -23,6 +23,7 @@ const validEntry = (e) =>
   typeof e.date === 'string';
 
 export function load(storage = globalThis.localStorage) {
+  if (memory) return { ...memory, status: 'unavailable' }; // a write failed earlier (quota or blocked)
   let raw;
   try {
     raw = storage.getItem(KEY);
@@ -73,8 +74,13 @@ export function saveRun(storage, { name, score, modelId, correct }) {
     correct,
     date: new Date().toISOString(),
   };
-  // Keep the newest 500 runs so storage can't grow without bound.
-  const entries = [...state.entries, entry].slice(-500);
+  // Cap storage at 500 runs, never evicting the top 20 scores.
+  let entries = [...state.entries, entry];
+  if (entries.length > 500) {
+    const keep = new Set([...entries].sort(byScore).slice(0, 20).map((e) => e.id));
+    entries = [...entries.filter((e) => keep.has(e.id)), ...entries.filter((e) => !keep.has(e.id)).slice(-480)]
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }
   const saved = write(storage, { ...state, runs, lastId: entry.id, entries });
   const rank = [...entries].sort(byScore).findIndex((e) => e.id === entry.id) + 1;
   return { entry, rank, runNumber: runs, saved };

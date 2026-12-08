@@ -12,9 +12,12 @@ export const PLAYERS = {
   'spam-B-instant': { know: null, time: () => LOCK + 0.05, pick: () => 1, lifelines: [] },
   'random-instant': { know: null, time: (r) => between(r, LOCK, LOCK + 0.6), lifelines: [] },
   'random-slow': { know: null, time: (r) => between(r, 5, 19), lifelines: [] },
+  // the best fast-bad strategy: guess just past the reading floor (~1.8s) to keep most of the speed bonus
+  'random-floor': { know: null, time: (r) => between(r, 1.85, 2.2), lifelines: ['fifty', 'hint'] },
   average: { know: { easy: 0.8, medium: 0.6, hard: 0.4 }, time: (r) => between(r, 6, 15), lifelines: ['fifty', 'hint'] },
   strong: { know: { easy: 0.95, medium: 0.85, hard: 0.65 }, time: (r) => between(r, 4, 10), lifelines: ['fifty'] },
   perfect: { know: { easy: 1, medium: 1, hard: 1 }, time: (r) => between(r, 3, 6), lifelines: [] },
+  'perfect-careful': { know: { easy: 1, medium: 1, hard: 1 }, time: (r) => between(r, 8, 12), lifelines: [] },
 };
 
 export function simulateRun(type, bank, models, rng) {

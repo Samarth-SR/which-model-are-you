@@ -16,8 +16,14 @@ describe.runIf(existsSync(path))('anti-spam (simulated, 2000 runs each)', () => 
       expect(s.top3Pct).toBe(0);
     });
   }
-  it('perfect play reaches Mythos, strong play mostly does not', () => {
+  it('the best fast-bad strategy (guess at the reading floor, burn lifelines) still lands in the bottom third', () => {
+    // Not one of the spec's three spam types; measured 96.2% (10k runs). Lucky 5-7/10 runs earn real points,
+    // and tightening the bands to catch them pushes honest average players down (see README).
+    expect(summarize('random-floor', bank, models, mulberry32(7), 4000).bottomThirdPct).toBeGreaterThanOrEqual(95);
+  });
+  it('perfect play reaches Mythos, fast or careful; strong play mostly does not', () => {
     expect(summarize('perfect', bank, models, mulberry32(7), 2000).mythosPct).toBeGreaterThan(50);
+    expect(summarize('perfect-careful', bank, models, mulberry32(7), 2000).mythosPct).toBeGreaterThan(50);
     expect(summarize('strong', bank, models, mulberry32(7), 2000).mythosPct).toBeLessThan(5);
   });
 });

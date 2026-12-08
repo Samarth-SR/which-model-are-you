@@ -21,9 +21,12 @@ describe('scoreQuestion', () => {
     expect(scoreQuestion(q({ difficulty: 'hard', outcome: 'wrong' }))).toBe(-100);
     expect(scoreQuestion(q({ outcome: 'timeout', timeLeft: 0, elapsed: 20 }))).toBe(0);
   });
-  it('random guess on 4 options has expected value 0 (before speed bonus)', () => {
-    const b = BASE.medium;
-    expect(0.25 * b + 0.75 * (-b / 3)).toBeCloseTo(0);
+  it('random guess on 4 options has expected value 0 (without speed bonus)', () => {
+    for (const difficulty of ['easy', 'medium', 'hard']) {
+      const t = { difficulty, timeLeft: 0, elapsed: 20 };
+      const ev = 0.25 * scoreQuestion(q({ ...t })) + 0.75 * scoreQuestion(q({ ...t, outcome: 'wrong' }));
+      expect(Math.abs(ev)).toBeLessThanOrEqual(1); // per-question rounding only
+    }
   });
   it('no speed bonus faster than the reading floor', () => {
     expect(readingFloor(5)).toBe(1.5);
